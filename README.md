@@ -9,8 +9,11 @@
 [![License: Source-Available](https://img.shields.io/badge/License-Source--Available-f59e0b.svg?style=for-the-badge)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/Rust-1.80+-f97316.svg?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-06b6d4.svg?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app/)
-[![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-10b981.svg?style=for-the-badge)](https://github.com/technokeys-ai/TechnoZip/releases)
 [![Sponsor](https://img.shields.io/badge/Sponsor-❤-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/technokeys-ai)
+
+[![Download Windows](https://img.shields.io/badge/Windows-Download%20x64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_x64-setup.exe)
+[![Download macOS](https://img.shields.io/badge/macOS-Download%20Universal-18181b?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_universal.dmg)
+[![Download Linux](https://img.shields.io/badge/Linux-Download%20AppImage-10b981?style=for-the-badge&logo=linux&logoColor=white)](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_amd64.AppImage)
 
 *Built by **[TechnoKeys](https://github.com/technokeys-ai)** — combining Meta's multi-threaded Zstandard 1.6.0, embedded UnRAR, LZ4, Brotli, 7z, ZIP, and BLAKE3 inside a sleek ~8 MB animated desktop studio.*
 
@@ -71,17 +74,22 @@
 
 ---
 
-## 📦 Installation
+## 📦 Installation (Direct Downloads — Latest Release)
 
-### Windows (x64 & x86)
-Download the latest installer from [**GitHub Releases**](https://github.com/technokeys-ai/TechnoZip/releases):
-- `TechnoZip_1.0.0_x64-setup.exe` *(Recommended for 64-bit Windows 10/11)*
-- `TechnoZip_1.0.0_x86-setup.exe` *(32-bit Windows)*
+### Windows (10 / 11)
+- [**TechnoZip_1.0.0_x64-setup.exe**](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_x64-setup.exe) — 64-bit Windows *(Recommended)*
+- [**TechnoZip_1.0.0_x86-setup.exe**](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_x86-setup.exe) — 32-bit Windows
 
-The installer lets you choose your preferred language (synced automatically on first launch) and registers the cascading Windows Explorer right-click menu cleanly.
+The installer lets you choose your preferred language (auto-synced on first launch), registers the cascading Windows Explorer right-click menu automatically, and removes everything cleanly on uninstall.
 
-### Linux & macOS
-Download `.AppImage` / `.deb` (Linux) or Universal `.dmg` (macOS) from [**GitHub Releases**](https://github.com/technokeys-ai/TechnoZip/releases), or build from source below.
+### macOS (Apple Silicon & Intel Universal)
+- [**TechnoZip_1.0.0_universal.dmg**](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_universal.dmg) — Universal macOS image (M1/M2/M3/M4 & Intel)
+
+### Linux (x86_64)
+- [**TechnoZip_1.0.0_amd64.AppImage**](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_amd64.AppImage) — Portable AppImage (works on most distros)
+- [**TechnoZip_1.0.0_amd64.deb**](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_amd64.deb) — Debian / Ubuntu package
+
+*(Browse all release assets and checksums on [**GitHub Releases**](https://github.com/technokeys-ai/TechnoZip/releases).)*
 
 ---
 
