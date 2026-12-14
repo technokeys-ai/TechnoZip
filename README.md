@@ -9,7 +9,7 @@
 [![License: Source-Available](https://img.shields.io/badge/License-Source--Available-f59e0b.svg?style=for-the-badge)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/Rust-1.80+-f97316.svg?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-06b6d4.svg?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app/)
-[![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-10b981.svg?style=for-the-badge)](#installation)
+[![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-10b981.svg?style=for-the-badge)](https://github.com/technokeys-ai/TechnoZip/releases)
 [![Sponsor](https://img.shields.io/badge/Sponsor-❤-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/technokeys-ai)
 
 *Built by **[TechnoKeys](https://github.com/technokeys-ai)** — combining Meta's multi-threaded Zstandard 1.6.0, embedded UnRAR, LZ4, Brotli, 7z, ZIP, and BLAKE3 inside a sleek ~8 MB animated desktop studio.*
