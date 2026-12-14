@@ -10,6 +10,7 @@
 [![Built with Rust](https://img.shields.io/badge/Rust-1.80+-f97316.svg?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-06b6d4.svg?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app/)
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-10b981.svg?style=for-the-badge)](#installation)
+[![Sponsor](https://img.shields.io/badge/Sponsor-❤-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/technokeys-ai)
 
 *Built by **[TechnoKeys](https://github.com/technokeys-ai)** — combining Meta's multi-threaded Zstandard 1.6.0, embedded UnRAR, LZ4, Brotli, 7z, ZIP, and BLAKE3 inside a sleek ~8 MB animated desktop studio.*
 
@@ -112,6 +113,14 @@ npm run tauri build
 ## 🌍 Translations & Contributing
 
 Want to add your language or contribute a feature? Check out [CONTRIBUTING.md](CONTRIBUTING.md) — adding a language is as simple as adding a single JSON file under `src/i18n/`!
+
+---
+
+## ❤️ Support & Sponsorship
+
+If **TechnoZip** saves you time or improves your daily workflow, consider supporting ongoing open-source development:
+
+[![Sponsor TechnoKeys on GitHub](https://img.shields.io/badge/Sponsor%20TechnoKeys-❤-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/technokeys-ai)
 
 ---
 
