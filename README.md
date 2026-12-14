@@ -10,6 +10,7 @@
 [![Built with Rust](https://img.shields.io/badge/Rust-1.80+-f97316.svg?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-06b6d4.svg?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app/)
 [![Sponsor](https://img.shields.io/badge/Sponsor-❤-ea4aaa?style=for-the-badge&logo=githubsponsors&logoColor=white)](https://github.com/sponsors/technokeys-ai)
+[![Product Hunt](https://img.shields.io/badge/Product%20Hunt-TechnoZip-DA552F?style=for-the-badge&logo=producthunt&logoColor=white)](https://www.producthunt.com/products/technozip)
 
 [![Download Windows](https://img.shields.io/badge/Windows-Download%20x64-0078D4?style=for-the-badge&logo=windows&logoColor=white)](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_x64-setup.exe)
 [![Download macOS](https://img.shields.io/badge/macOS-Download%20Universal-18181b?style=for-the-badge&logo=apple&logoColor=white)](https://github.com/technokeys-ai/TechnoZip/releases/latest/download/TechnoZip_1.0.0_universal.dmg)
