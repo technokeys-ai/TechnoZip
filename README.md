@@ -6,7 +6,7 @@
 
 **Rust-Powered High-Speed Cross-Platform Archive & Compression Studio**
 
-[![License: MIT](https://img.shields.io/badge/License-MIT-6366f1.svg?style=for-the-badge)](LICENSE)
+[![License: Source-Available](https://img.shields.io/badge/License-Source--Available-f59e0b.svg?style=for-the-badge)](LICENSE)
 [![Built with Rust](https://img.shields.io/badge/Rust-1.80+-f97316.svg?style=for-the-badge&logo=rust&logoColor=white)](https://www.rust-lang.org/)
 [![Tauri v2](https://img.shields.io/badge/Tauri-v2-06b6d4.svg?style=for-the-badge&logo=tauri&logoColor=white)](https://tauri.app/)
 [![Platforms](https://img.shields.io/badge/Platform-Windows%20%7C%20Linux%20%7C%20macOS-10b981.svg?style=for-the-badge)](#installation)
@@ -126,7 +126,10 @@ If **TechnoZip** saves you time or improves your daily workflow, consider suppor
 
 ## 📄 License
 
-Distributed under the **MIT License**. See [LICENSE](LICENSE) for more information.
+Distributed under the **TechnoZip Source-Available License**. See [LICENSE](LICENSE) for full terms:
+- Free for personal & non-commercial use.
+- **Personal modifications / derivative works** require notifying **TechnoKeys** and retaining attribution.
+- **Commercial use, resale, or monetization** is strictly prohibited without prior written permission and a commercial / revenue-share agreement with **TechnoKeys**.
 
 <div align="center">
   <sub>Made with ❤️ and Rust by <strong>TechnoKeys</strong></sub>
