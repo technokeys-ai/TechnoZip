@@ -1,0 +1,62 @@
+[package]
+name = "technozip"
+version = "1.0.0"
+description = "TechnoZip — High-Speed Cross-Platform Compression & Archive Studio by TechnoKeys"
+authors = ["TechnoKeys"]
+edition = "2021"
+
+[lib]
+name = "technozip_lib"
+crate-type = ["staticlib", "cdylib", "rlib"]
+
+[build-dependencies]
+tauri-build = { version = "2", features = [] }
+
+[dependencies]
+tauri = { version = "2", features = ["image-png"] }
+tauri-plugin-dialog = "2"
+tauri-plugin-opener = "2"
+tauri-plugin-single-instance = "2"
+tauri-plugin-window-state = "2"
+serde = { version = "1", features = ["derive"] }
+serde_json = "1"
+tokio = { version = "1", features = ["full"] }
+walkdir = "2"
+chrono = { version = "0.4", features = ["serde"] }
+base64 = "0.22"
+thiserror = "2"
+
+# Native cross-platform compression engines
+zstd = { version = "0.13", features = ["zstdmt"] }
+zip = { version = "2", default-features = false, features = ["deflate", "bzip2", "zstd", "aes-crypto", "time"] }
+tar = "0.4"
+flate2 = "1"
+bzip2 = "0.5"
+xz2 = "0.1"
+lz4_flex = "0.11"
+brotli = "7"
+sevenz-rust = { version = "0.6", features = ["aes256", "bzip2"] }
+
+# High-speed hashing / checksums
+blake3 = "1.5"
+sha2 = "0.10"
+sha-1 = "0.10"
+md-5 = "0.10"
+crc32fast = "1.4"
+hex = "0.4"
+
+[target.'cfg(not(target_arch = "x86"))'.dependencies]
+unrar = "0.5"
+
+[target.'cfg(windows)'.dependencies]
+winreg = "0.55"
+
+[features]
+custom-protocol = ["tauri/custom-protocol"]
+
+[profile.release]
+panic = "abort"
+codegen-units = 1
+lto = true
+opt-level = 3
+strip = true
