@@ -1,0 +1,1294 @@
+<!DOCTYPE html>
+<html lang="en" dir="ltr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TechnoZip Setup</title>
+  <style>
+    :root {
+      --bg: #0b0e17;
+      --surface: rgba(255, 255, 255, 0.035);
+      --surface-hover: rgba(255, 255, 255, 0.065);
+      --border: rgba(255, 255, 255, 0.09);
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --indigo: #6366f1;
+      --cyan: #06b6d4;
+      --emerald: #10b981;
+      --rose: #f43f5e;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+      user-select: none;
+      -webkit-user-select: none;
+    }
+
+    html, body {
+      width: 100%;
+      height: 100%;
+      overflow: hidden;
+      font-family: "Segoe UI", -apple-system, BlinkMacSystemFont, Roboto, sans-serif;
+      color: var(--text);
+      background:
+        radial-gradient(circle at 16% 12%, rgba(99, 102, 241, 0.24), transparent 46%),
+        radial-gradient(circle at 86% 18%, rgba(6, 182, 212, 0.18), transparent 44%),
+        radial-gradient(circle at 50% 100%, rgba(99, 102, 241, 0.14), transparent 55%),
+        var(--bg);
+    }
+
+    .app-shell {
+      width: 100%;
+      height: 100%;
+      display: flex;
+      flex-direction: column;
+      border: 1px solid rgba(99, 102, 241, 0.28);
+      position: relative;
+    }
+
+    /* Titlebar */
+    .titlebar {
+      height: 40px;
+      padding: 0 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.06);
+      background: rgba(255, 255, 255, 0.02);
+      flex-shrink: 0;
+    }
+
+    .tb-left {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      pointer-events: none;
+    }
+
+    .tb-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 999px;
+      background: var(--cyan);
+      box-shadow: 0 0 10px rgba(6, 182, 212, 0.85);
+    }
+
+    .tb-dot.danger {
+      background: var(--rose);
+      box-shadow: 0 0 10px rgba(244, 63, 94, 0.85);
+    }
+
+    .tb-title {
+      font-size: 12px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      color: #e2e8f0;
+    }
+
+    .tb-badge {
+      font-size: 10px;
+      font-family: Consolas, monospace;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: rgba(99, 102, 241, 0.18);
+      border: 1px solid rgba(99, 102, 241, 0.32);
+      color: #a5b4fc;
+    }
+
+    .tb-controls {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .tb-btn {
+      width: 28px;
+      height: 26px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: #94a3b8;
+      font-size: 12px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .tb-btn:hover {
+      background: rgba(255, 255, 255, 0.09);
+      color: #fff;
+    }
+
+    .tb-btn.close:hover {
+      background: rgba(244, 63, 94, 0.25);
+      color: #fda4af;
+    }
+
+    /* Main Content */
+    .main {
+      flex: 1;
+      padding: 22px 24px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      overflow: hidden;
+    }
+
+    /* Hero */
+    .hero {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .logo-box {
+      width: 60px;
+      height: 60px;
+      border-radius: 16px;
+      background: linear-gradient(145deg, rgba(22, 31, 56, 0.95), rgba(11, 14, 23, 0.95));
+      border: 1px solid rgba(56, 189, 248, 0.32);
+      box-shadow: 0 10px 28px rgba(99, 102, 241, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.12);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+    }
+
+    .logo-box.danger {
+      border-color: rgba(244, 63, 94, 0.4);
+      box-shadow: 0 10px 28px rgba(244, 63, 94, 0.2);
+    }
+
+    .hero-text {
+      flex: 1;
+      min-width: 0;
+    }
+
+    .hero-title-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .hero-title {
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+
+    .status-pill {
+      font-size: 10.5px;
+      font-weight: 600;
+      padding: 2px 9px;
+      border-radius: 999px;
+      background: rgba(16, 185, 129, 0.15);
+      color: #6ee7b7;
+      border: 1px solid rgba(16, 185, 129, 0.3);
+    }
+
+    .status-pill.update {
+      background: rgba(6, 182, 212, 0.16);
+      color: #67e8f9;
+      border-color: rgba(6, 182, 212, 0.35);
+    }
+
+    .status-pill.danger {
+      background: rgba(244, 63, 94, 0.16);
+      color: #fda4af;
+      border-color: rgba(244, 63, 94, 0.35);
+    }
+
+    .hero-sub {
+      font-size: 12px;
+      color: var(--muted);
+      margin-top: 4px;
+      line-height: 1.45;
+    }
+
+    /* Cards */
+    .cards {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      margin: 14px 0;
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 14px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      transition: border-color 0.15s ease;
+    }
+
+    .card:hover {
+      border-color: rgba(255, 255, 255, 0.15);
+    }
+
+    .card-label {
+      font-size: 11px;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    .card-value {
+      font-size: 12px;
+      font-family: Consolas, monospace;
+      color: #e2e8f0;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      max-width: 360px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .lang-select {
+      background: rgba(15, 23, 42, 0.9);
+      color: #f8fafc;
+      border: 1px solid rgba(99, 102, 241, 0.4);
+      border-radius: 8px;
+      padding: 6px 10px;
+      font-size: 12px;
+      font-family: inherit;
+      outline: none;
+      cursor: pointer;
+    }
+
+    .lang-select:focus {
+      border-color: var(--cyan);
+    }
+
+    .btn-subtle {
+      background: rgba(255, 255, 255, 0.07);
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      color: #67e8f9;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+      flex-shrink: 0;
+    }
+
+    .btn-subtle:hover {
+      background: rgba(255, 255, 255, 0.13);
+      border-color: rgba(103, 232, 249, 0.4);
+    }
+
+    .toggles-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .toggle-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 11px 13px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-card:hover {
+      background: var(--surface-hover);
+      border-color: rgba(255, 255, 255, 0.16);
+    }
+
+    .toggle-text {
+      font-size: 12px;
+      font-weight: 500;
+      color: #e2e8f0;
+    }
+
+    .switch {
+      width: 34px;
+      height: 19px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.14);
+      padding: 2px;
+      display: flex;
+      align-items: center;
+      transition: all 0.2s ease;
+      flex-shrink: 0;
+    }
+
+    .switch.on {
+      background: linear-gradient(90deg, var(--indigo), var(--cyan));
+    }
+
+    .switch-knob {
+      width: 15px;
+      height: 15px;
+      border-radius: 999px;
+      background: #fff;
+      box-shadow: 0 1px 4px rgba(0, 0, 0, 0.35);
+      transform: translateX(0);
+      transition: transform 0.2s ease;
+    }
+
+    html[dir="ltr"] .switch.on .switch-knob {
+      transform: translateX(15px);
+    }
+
+    html[dir="rtl"] .switch.on .switch-knob {
+      transform: translateX(-15px);
+    }
+
+    /* Progress & Done Cards */
+    .panel-box {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 18px;
+      margin: 14px 0;
+    }
+
+    .prog-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      margin-bottom: 10px;
+    }
+
+    .prog-status {
+      font-size: 12.5px;
+      font-weight: 600;
+      color: #e2e8f0;
+    }
+
+    .prog-pct {
+      font-size: 13px;
+      font-family: Consolas, monospace;
+      font-weight: 700;
+      color: #67e8f9;
+    }
+
+    .prog-track {
+      width: 100%;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(255, 255, 255, 0.08);
+      overflow: hidden;
+      margin-bottom: 12px;
+    }
+
+    .prog-fill {
+      height: 100%;
+      width: 0%;
+      border-radius: 999px;
+      background: linear-gradient(90deg, #6366f1 0%, #06b6d4 50%, #6366f1 100%);
+      background-size: 200% 100%;
+      animation: shimmer 1.8s linear infinite;
+      transition: width 0.25s ease;
+    }
+
+    .prog-fill.danger {
+      background: linear-gradient(90deg, #e11d48 0%, #fb7185 50%, #e11d48 100%);
+      background-size: 200% 100%;
+    }
+
+    @keyframes shimmer {
+      0% { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    .prog-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .done-center {
+      text-align: center;
+      padding: 10px 6px;
+    }
+
+    .done-icon {
+      width: 48px;
+      height: 48px;
+      margin: 0 auto 10px;
+      border-radius: 14px;
+      background: rgba(16, 185, 129, 0.16);
+      border: 1px solid rgba(16, 185, 129, 0.35);
+      color: #34d399;
+      font-size: 22px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .done-title {
+      font-size: 16px;
+      font-weight: 700;
+      margin-bottom: 4px;
+    }
+
+    .done-sub {
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .error-banner {
+      background: rgba(244, 63, 94, 0.14);
+      border: 1px solid rgba(244, 63, 94, 0.35);
+      color: #fda4af;
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 11.5px;
+      margin-top: 8px;
+      line-height: 1.4;
+      display: none;
+    }
+
+    .uninstall-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 7px;
+      margin-top: 8px;
+      font-size: 12px;
+      color: #cbd5e1;
+    }
+
+    .uninstall-list li {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .uninstall-list li span {
+      color: #fb7185;
+    }
+
+    /* Footer */
+    .footer {
+      padding-top: 12px;
+      border-top: 1px solid rgba(255, 255, 255, 0.06);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .footer-meta {
+      font-size: 11.5px;
+      color: var(--muted);
+    }
+
+    .footer-meta strong {
+      color: #e2e8f0;
+    }
+
+    .footer-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .btn-primary {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, #6366f1 0%, #06b6d4 100%);
+      box-shadow: 0 8px 22px rgba(99, 102, 241, 0.32);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      filter: brightness(1.1);
+      transform: translateY(-1px);
+    }
+
+    .btn-primary:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+      transform: none;
+    }
+
+    .btn-danger {
+      border: none;
+      border-radius: 10px;
+      padding: 10px 20px;
+      font-size: 12.5px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #fff;
+      background: linear-gradient(135deg, #e11d48 0%, #f43f5e 100%);
+      box-shadow: 0 8px 22px rgba(244, 63, 94, 0.3);
+      cursor: pointer;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: all 0.16s ease;
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      filter: brightness(1.08);
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      border: 1px solid rgba(255, 255, 255, 0.12);
+      border-radius: 10px;
+      padding: 9px 14px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #cbd5e1;
+      background: rgba(255, 255, 255, 0.04);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost:hover {
+      background: rgba(255, 255, 255, 0.1);
+      color: #fff;
+    }
+
+    .btn-ghost-danger {
+      border: 1px solid rgba(244, 63, 94, 0.3);
+      border-radius: 10px;
+      padding: 9px 13px;
+      font-size: 12px;
+      font-weight: 600;
+      font-family: inherit;
+      color: #fda4af;
+      background: rgba(244, 63, 94, 0.08);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .btn-ghost-danger:hover {
+      background: rgba(244, 63, 94, 0.18);
+      color: #fff;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Custom Frameless Titlebar -->
+    <div class="titlebar" data-tauri-drag-region>
+      <div class="tb-left">
+        <span id="tb-dot" class="tb-dot"></span>
+        <span id="tb-title" class="tb-title">TechnoZip Setup</span>
+        <span class="tb-badge">v1.0.0 • x64</span>
+      </div>
+      <div class="tb-controls">
+        <button class="tb-btn" onclick="minimizeWin()" title="Minimize">—</button>
+        <button class="tb-btn close" onclick="closeWin()" title="Close">✕</button>
+      </div>
+    </div>
+
+    <!-- Main Body -->
+    <div class="main">
+      <!-- Hero Header -->
+      <div class="hero">
+        <div id="logo-box" class="logo-box">
+          <svg width="36" height="36" viewBox="0 0 64 64" fill="none">
+            <defs>
+              <linearGradient id="tzGrad" x1="8" y1="8" x2="56" y2="56">
+                <stop offset="0%" stop-color="#ffffff" />
+                <stop offset="52%" stop-color="#38bdf8" />
+                <stop offset="100%" stop-color="#6366f1" />
+              </linearGradient>
+            </defs>
+            <path d="M14 16H50L18 48H50" stroke="url(#tzGrad)" stroke-width="7.5" stroke-linecap="round" stroke-linejoin="round" />
+            <path d="M36 27L46 17" stroke="#22d3ee" stroke-width="3" stroke-linecap="round" opacity="0.85" />
+          </svg>
+        </div>
+        <div class="hero-text">
+          <div class="hero-title-row">
+            <h1 id="hero-title" class="hero-title">Install TechnoZip</h1>
+            <span id="status-pill" class="status-pill">Clean Install</span>
+          </div>
+          <p id="hero-sub" class="hero-sub">
+            High-speed Rust archive &amp; compression studio with Zstd 1.6, built-in 7-Zip &amp; UnRAR.
+          </p>
+        </div>
+      </div>
+
+      <!-- VIEW 1: Install / Update Configuration -->
+      <div id="view-config" class="cards">
+        <div class="card">
+          <div>
+            <div id="lbl-lang" class="card-label">Installer &amp; App Language</div>
+            <div id="lbl-lang-sub" style="font-size:12px;color:#e2e8f0;font-weight:500;">Choose default language</div>
+          </div>
+          <select id="lang-select" class="lang-select" onchange="setLanguage(this.value)">
+            <option value="en">English</option>
+            <option value="ar">العربية (Arabic)</option>
+            <option value="zh">简体中文 (Chinese)</option>
+            <option value="es">Español (Spanish)</option>
+            <option value="fr">Français (French)</option>
+            <option value="de">Deutsch (German)</option>
+            <option value="tr">Türkçe (Turkish)</option>
+            <option value="ru">Русский (Russian)</option>
+          </select>
+        </div>
+
+        <div class="card">
+          <div style="min-width:0;flex:1;">
+            <div id="lbl-path" class="card-label">Install Location</div>
+            <div id="install-path" class="card-value">C:\Users\...\AppData\Local\TechnoZip</div>
+          </div>
+          <button id="btn-browse" class="btn-subtle" onclick="browseDir()">Browse</button>
+        </div>
+
+        <div class="toggles-grid">
+          <div class="toggle-card" onclick="toggleOption('contextMenu')">
+            <span id="lbl-ctx" class="toggle-text">Context Menu</span>
+            <div id="sw-contextMenu" class="switch on"><div class="switch-knob"></div></div>
+          </div>
+          <div class="toggle-card" onclick="toggleOption('desktopShortcut')">
+            <span id="lbl-desk" class="toggle-text">Desktop Shortcut</span>
+            <div id="sw-desktopShortcut" class="switch on"><div class="switch-knob"></div></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- VIEW 2: Uninstall Confirmation -->
+      <div id="view-uninstall" class="panel-box hidden">
+        <div id="lbl-uninst-desc" style="font-size:12.5px;color:#e2e8f0;font-weight:600;margin-bottom:4px;">
+          The following items will be cleanly removed:
+        </div>
+        <div id="uninst-path" class="card-value" style="font-size:11px;color:#94a3b8;margin-bottom:6px;"></div>
+        <ul class="uninstall-list">
+          <li><span>✕</span> <div id="u-item-1">TechnoZip application files</div></li>
+          <li><span>✕</span> <div id="u-item-2">Windows Explorer right-click menu entries</div></li>
+          <li><span>✕</span> <div id="u-item-3">Desktop &amp; Start Menu shortcuts and registry keys</div></li>
+        </ul>
+      </div>
+
+      <!-- VIEW 3: Live Progress -->
+      <div id="view-progress" class="panel-box hidden">
+        <div class="prog-header">
+          <span id="prog-status" class="prog-status">Preparing installation...</span>
+          <span id="prog-pct" class="prog-pct">0%</span>
+        </div>
+        <div class="prog-track">
+          <div id="prog-fill" class="prog-fill"></div>
+        </div>
+        <div class="prog-meta">
+          <span id="prog-detail">Zstd 1.6 • 7-Zip • UnRAR • AES-256</span>
+          <span style="font-family:Consolas,monospace;color:#a5b4fc;">TechnoKeys Studio</span>
+        </div>
+      </div>
+
+      <!-- VIEW 4: Done -->
+      <div id="view-done" class="panel-box hidden">
+        <div class="done-center">
+          <div class="done-icon">✓</div>
+          <div id="done-title" class="done-title">TechnoZip Installed Successfully!</div>
+          <div id="done-sub" class="done-sub">Ready to compress and extract at blazing Rust speed.</div>
+        </div>
+      </div>
+
+      <div id="error-banner" class="error-banner"></div>
+
+      <!-- Footer -->
+      <div class="footer">
+        <div id="footer-meta" class="footer-meta">
+          <span id="lbl-space">Space required:</span> <strong id="space-val">~13 MB</strong>
+        </div>
+        <div id="footer-actions" class="footer-actions">
+          <button id="btn-switch-uninstall" class="btn-ghost-danger hidden" onclick="enterUninstallView()">Uninstall</button>
+          <button id="btn-primary" class="btn-primary" onclick="startInstall()">
+            <span id="btn-primary-text">Install TechnoZip</span>
+            <span>→</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const { invoke } = window.__TAURI__.core;
+    const { listen } = window.__TAURI__.event;
+    const { getCurrentWindow } = window.__TAURI__.window;
+
+    const I18N = {
+      en: {
+        dir: "ltr",
+        tbTitle: "TechnoZip Setup",
+        tbUninstall: "TechnoZip Uninstaller",
+        heroInstall: "Install TechnoZip",
+        heroUpdate: "Update TechnoZip",
+        heroUninstall: "Uninstall TechnoZip",
+        badgeClean: "Clean Install",
+        badgeUpdate: "Clean Update / Reinstall",
+        badgeUninstall: "Remove App",
+        heroSub: "High-speed Rust archive & compression studio with Zstd 1.6, built-in 7-Zip & UnRAR.",
+        heroSubUninstall: "Cleanly remove TechnoZip and all Windows Explorer integrations.",
+        lblLang: "Installer & App Language",
+        lblLangSub: "Choose default language",
+        lblPath: "Install Location",
+        browse: "Browse",
+        ctx: "Context Menu",
+        desk: "Desktop Shortcut",
+        space: "Space required:",
+        installBtn: "Install TechnoZip",
+        updateBtn: "Update / Reinstall",
+        uninstallBtn: "Uninstall",
+        confirmUninstall: "Uninstall TechnoZip",
+        backBtn: "Back",
+        launchBtn: "Launch TechnoZip",
+        closeBtn: "Close",
+        doneInstallTitle: "TechnoZip Installed Successfully!",
+        doneInstallSub: "Ready to compress and extract at blazing Rust speed.",
+        doneUninstallTitle: "TechnoZip Uninstalled",
+        doneUninstallSub: "All files, shortcuts, and context menu entries have been cleanly removed.",
+        uninstDesc: "The following items will be cleanly removed:",
+        u1: "TechnoZip application files",
+        u2: "Windows Explorer right-click menu entries",
+        u3: "Desktop & Start Menu shortcuts and registry keys"
+      },
+      ar: {
+        dir: "rtl",
+        tbTitle: "مثبّت TechnoZip",
+        tbUninstall: "إزالة TechnoZip",
+        heroInstall: "تثبيت TechnoZip",
+        heroUpdate: "تحديث TechnoZip",
+        heroUninstall: "إزالة TechnoZip",
+        badgeClean: "تثبيت نظيف",
+        badgeUpdate: "تحديث / إعادة تثبيت نظيف",
+        badgeUninstall: "إزالة البرنامج",
+        heroSub: "أستوديو ضغط وفك ضغط فائق السرعة مبني بـ Rust مع Zstd 1.6 و 7-Zip و UnRAR.",
+        heroSubUninstall: "إزالة TechnoZip وكافة اختصارات وقوائم ويندوز بشكل نظيف وكامل.",
+        lblLang: "لغة المثبّت والبرنامج",
+        lblLangSub: "اختر اللغة الافتراضية",
+        lblPath: "مسار التثبيت",
+        browse: "تغيير",
+        ctx: "قائمة الزر الأيمن",
+        desk: "اختصار سطح المكتب",
+        space: "المساحة المطلوبة:",
+        installBtn: "تثبيت TechnoZip",
+        updateBtn: "تحديث / إعادة التثبيت",
+        uninstallBtn: "إزالة",
+        confirmUninstall: "تأكيد الإزالة",
+        backBtn: "رجوع",
+        launchBtn: "تشغيل TechnoZip",
+        closeBtn: "إغلاق",
+        doneInstallTitle: "تم تثبيت TechnoZip بنجاح!",
+        doneInstallSub: "البرنامج جاهز الآن للضغط وفك الضغط بأقصى سرعة.",
+        doneUninstallTitle: "تمت إزالة TechnoZip بنجاح",
+        doneUninstallSub: "تم حذف جميع الملفات والاختصارات وقائمة الزر الأيمن بشكل كامل.",
+        uninstDesc: "سيتم حذف العناصر التالية بشكل نظيف وكامل:",
+        u1: "ملفات برنامج TechnoZip بالكامل",
+        u2: "قائمة الزر الأيمن في مستكشف ويندوز",
+        u3: "اختصارات سطح المكتب وقائمة ابدأ ومفاتيح السجل"
+      },
+      zh: {
+        dir: "ltr",
+        tbTitle: "TechnoZip 安装程序",
+        tbUninstall: "卸载 TechnoZip",
+        heroInstall: "安装 TechnoZip",
+        heroUpdate: "更新 TechnoZip",
+        heroUninstall: "卸载 TechnoZip",
+        badgeClean: "全新安装",
+        badgeUpdate: "覆盖更新",
+        badgeUninstall: "卸载应用",
+        heroSub: "基于 Rust 的高速压缩与解压工作室，内置 Zstd 1.6、7-Zip 与 UnRAR。",
+        heroSubUninstall: "彻底移除 TechnoZip 及所有右键菜单集成。",
+        lblLang: "安装与界面语言",
+        lblLangSub: "选择默认语言",
+        lblPath: "安装目录",
+        browse: "浏览",
+        ctx: "右键菜单",
+        desk: "桌面快捷方式",
+        space: "所需空间:",
+        installBtn: "立即安装",
+        updateBtn: "更新 / 重新安装",
+        uninstallBtn: "卸载",
+        confirmUninstall: "确认卸载",
+        backBtn: "返回",
+        launchBtn: "启动 TechnoZip",
+        closeBtn: "关闭",
+        doneInstallTitle: "TechnoZip 安装成功！",
+        doneInstallSub: "随时开始体验极速压缩与解压。",
+        doneUninstallTitle: "TechnoZip 已卸载",
+        doneUninstallSub: "所有文件、快捷方式及右键菜单项已清理完毕。",
+        uninstDesc: "将彻底移除以下内容：",
+        u1: "TechnoZip 应用程序文件",
+        u2: "Windows 资源管理器右键菜单",
+        u3: "桌面与开始菜单快捷方式及注册表项"
+      },
+      es: {
+        dir: "ltr",
+        tbTitle: "Instalador de TechnoZip",
+        tbUninstall: "Desinstalar TechnoZip",
+        heroInstall: "Instalar TechnoZip",
+        heroUpdate: "Actualizar TechnoZip",
+        heroUninstall: "Desinstalar TechnoZip",
+        badgeClean: "Instalación limpia",
+        badgeUpdate: "Actualización limpia",
+        badgeUninstall: "Desinstalar",
+        heroSub: "Estudio de compresión ultrarrápido en Rust con Zstd 1.6, 7-Zip y UnRAR.",
+        heroSubUninstall: "Elimina TechnoZip y todas las integraciones de Windows.",
+        lblLang: "Idioma",
+        lblLangSub: "Elige el idioma predeterminado",
+        lblPath: "Carpeta de instalación",
+        browse: "Explorar",
+        ctx: "Menú contextual",
+        desk: "Acceso en escritorio",
+        space: "Espacio requerido:",
+        installBtn: "Instalar TechnoZip",
+        updateBtn: "Actualizar / Reinstalar",
+        uninstallBtn: "Desinstalar",
+        confirmUninstall: "Confirmar desinstalación",
+        backBtn: "Volver",
+        launchBtn: "Abrir TechnoZip",
+        closeBtn: "Cerrar",
+        doneInstallTitle: "¡TechnoZip instalado con éxito!",
+        doneInstallSub: "Listo para comprimir y extraer a máxima velocidad.",
+        doneUninstallTitle: "TechnoZip desinstalado",
+        doneUninstallSub: "Todos los archivos y accesos directos fueron eliminados.",
+        uninstDesc: "Se eliminarán los siguientes elementos:",
+        u1: "Archivos de la aplicación TechnoZip",
+        u2: "Entradas del menú contextual de Windows",
+        u3: "Accesos directos y claves del registro"
+      },
+      fr: {
+        dir: "ltr",
+        tbTitle: "Installation de TechnoZip",
+        tbUninstall: "Désinstaller TechnoZip",
+        heroInstall: "Installer TechnoZip",
+        heroUpdate: "Mettre à jour TechnoZip",
+        heroUninstall: "Désinstaller TechnoZip",
+        badgeClean: "Installation propre",
+        badgeUpdate: "Mise à jour propre",
+        badgeUninstall: "Supprimer",
+        heroSub: "Studio d'archivage ultra-rapide en Rust avec Zstd 1.6, 7-Zip et UnRAR.",
+        heroSubUninstall: "Supprime proprement TechnoZip et ses intégrations Windows.",
+        lblLang: "Langue",
+        lblLangSub: "Choisir la langue par défaut",
+        lblPath: "Dossier d'installation",
+        browse: "Parcourir",
+        ctx: "Menu contextuel",
+        desk: "Raccourci bureau",
+        space: "Espace requis :",
+        installBtn: "Installer TechnoZip",
+        updateBtn: "Mettre à jour",
+        uninstallBtn: "Désinstaller",
+        confirmUninstall: "Confirmer la suppression",
+        backBtn: "Retour",
+        launchBtn: "Lancer TechnoZip",
+        closeBtn: "Fermer",
+        doneInstallTitle: "TechnoZip installé avec succès !",
+        doneInstallSub: "Prêt à compresser et extraire à toute vitesse.",
+        doneUninstallTitle: "TechnoZip désinstallé",
+        doneUninstallSub: "Tous les fichiers et raccourcis ont été supprimés.",
+        uninstDesc: "Les éléments suivants seront supprimés :",
+        u1: "Fichiers de l'application TechnoZip",
+        u2: "Menu contextuel de l'Explorateur Windows",
+        u3: "Raccourcis et clés de registre"
+      },
+      de: {
+        dir: "ltr",
+        tbTitle: "TechnoZip Setup",
+        tbUninstall: "TechnoZip Deinstallation",
+        heroInstall: "TechnoZip installieren",
+        heroUpdate: "TechnoZip aktualisieren",
+        heroUninstall: "TechnoZip deinstallieren",
+        badgeClean: "Neuinstallation",
+        badgeUpdate: "Sauberes Update",
+        badgeUninstall: "Entfernen",
+        heroSub: "Ultraschnelles Rust-Archivstudio mit Zstd 1.6, 7-Zip & UnRAR.",
+        heroSubUninstall: "Entfernt TechnoZip und alle Windows-Integrationen sauber.",
+        lblLang: "Sprache",
+        lblLangSub: "Standardsprache wählen",
+        lblPath: "Installationsordner",
+        browse: "Ändern",
+        ctx: "Kontextmenü",
+        desk: "Desktop-Verknüpfung",
+        space: "Erforderlicher Speicher:",
+        installBtn: "TechnoZip installieren",
+        updateBtn: "Aktualisieren",
+        uninstallBtn: "Deinstallieren",
+        confirmUninstall: "Deinstallation starten",
+        backBtn: "Zurück",
+        launchBtn: "TechnoZip starten",
+        closeBtn: "Schließen",
+        doneInstallTitle: "TechnoZip erfolgreich installiert!",
+        doneInstallSub: "Bereit zum blitzschnellen Komprimieren und Entpacken.",
+        doneUninstallTitle: "TechnoZip deinstalliert",
+        doneUninstallSub: "Alle Dateien, Verknüpfungen und Einträge wurden entfernt.",
+        uninstDesc: "Folgende Elemente werden sauber entfernt:",
+        u1: "TechnoZip-Programmdateien",
+        u2: "Windows Explorer-Kontextmenü",
+        u3: "Desktop-/Startmenü-Verknüpfungen und Registrierung"
+      },
+      tr: {
+        dir: "ltr",
+        tbTitle: "TechnoZip Kurulumu",
+        tbUninstall: "TechnoZip Kaldırma",
+        heroInstall: "TechnoZip Kur",
+        heroUpdate: "TechnoZip Güncelle",
+        heroUninstall: "TechnoZip Kaldır",
+        badgeClean: "Temiz Kurulum",
+        badgeUpdate: "Temiz Güncelleme",
+        badgeUninstall: "Kaldır",
+        heroSub: "Zstd 1.6, 7-Zip ve UnRAR destekli ultra hızlı Rust arşiv stüdyosu.",
+        heroSubUninstall: "TechnoZip ve tüm Windows sağ tık entegrasyonlarını temizce kaldırır.",
+        lblLang: "Dil",
+        lblLangSub: "Varsayılan dili seçin",
+        lblPath: "Kurulum Dizini",
+        browse: "Gözat",
+        ctx: "Sağ Tık Menüsü",
+        desk: "Masaüstü Kısayolu",
+        space: "Gerekli alan:",
+        installBtn: "TechnoZip Kur",
+        updateBtn: "Güncelle / Yeniden Kur",
+        uninstallBtn: "Kaldır",
+        confirmUninstall: "Kaldırmayı Onayla",
+        backBtn: "Geri",
+        launchBtn: "TechnoZip Başlat",
+        closeBtn: "Kapat",
+        doneInstallTitle: "TechnoZip Başarıyla Kuruldu!",
+        doneInstallSub: "Yüksek hızda sıkıştırma ve çıkarma için hazır.",
+        doneUninstallTitle: "TechnoZip Kaldırıldı",
+        doneUninstallSub: "Tüm dosyalar, kısayollar ve menü girdileri temizlendi.",
+        uninstDesc: "Aşağıdaki öğeler temizce kaldırılacak:",
+        u1: "TechnoZip uygulama dosyaları",
+        u2: "Windows Gezgini sağ tık menüsü",
+        u3: "Masaüstü/Başlat kısayolları ve kayıt defteri"
+      },
+      ru: {
+        dir: "ltr",
+        tbTitle: "Установка TechnoZip",
+        tbUninstall: "Удаление TechnoZip",
+        heroInstall: "Установить TechnoZip",
+        heroUpdate: "Обновить TechnoZip",
+        heroUninstall: "Удалить TechnoZip",
+        badgeClean: "Чистая установка",
+        badgeUpdate: "Чистое обновление",
+        badgeUninstall: "Удаление",
+        heroSub: "Сверхбыстрая студия архивации на Rust с Zstd 1.6, 7-Zip и UnRAR.",
+        heroSubUninstall: "Полностью удаляет TechnoZip и интеграцию с Проводником Windows.",
+        lblLang: "Язык",
+        lblLangSub: "Выберите язык по умолчанию",
+        lblPath: "Папка установки",
+        browse: "Обзор",
+        ctx: "Контекстное меню",
+        desk: "Ярлык на рабочем столе",
+        space: "Требуется места:",
+        installBtn: "Установить TechnoZip",
+        updateBtn: "Обновить / Переустановить",
+        uninstallBtn: "Удалить",
+        confirmUninstall: "Подтвердить удаление",
+        backBtn: "Назад",
+        launchBtn: "Запустить TechnoZip",
+        closeBtn: "Закрыть",
+        doneInstallTitle: "TechnoZip успешно установлен!",
+        doneInstallSub: "Готов к молниеносному сжатию и распаковке.",
+        doneUninstallTitle: "TechnoZip удалён",
+        doneUninstallSub: "Все файлы, ярлыки и пункты меню полностью удалены.",
+        uninstDesc: "Будут полностью удалены следующие элементы:",
+        u1: "Файлы приложения TechnoZip",
+        u2: "Пункты контекстного меню Windows",
+        u3: "Ярлыки и записи реестра"
+      }
+    };
+
+    const state = {
+      lang: "en",
+      installDir: "",
+      existingDir: null,
+      existingVersion: null,
+      uninstallMode: false,
+      inUninstallView: false,
+      contextMenu: true,
+      desktopShortcut: true,
+      spaceMb: "13.0",
+      installedExePath: null
+    };
+
+    function t() {
+      return I18N[state.lang] || I18N.en;
+    }
+
+    function applyTexts() {
+      const tr = t();
+      document.documentElement.lang = state.lang;
+      document.documentElement.dir = tr.dir;
+      document.getElementById("lang-select").value = state.lang;
+
+      const isUninst = state.inUninstallView;
+      document.getElementById("tb-title").textContent = isUninst ? tr.tbUninstall : tr.tbTitle;
+      document.getElementById("tb-dot").className = isUninst ? "tb-dot danger" : "tb-dot";
+      document.getElementById("logo-box").className = isUninst ? "logo-box danger" : "logo-box";
+
+      const pill = document.getElementById("status-pill");
+      if (isUninst) {
+        document.getElementById("hero-title").textContent = tr.heroUninstall;
+        document.getElementById("hero-sub").textContent = tr.heroSubUninstall;
+        pill.textContent = tr.badgeUninstall;
+        pill.className = "status-pill danger";
+      } else if (state.existingDir) {
+        document.getElementById("hero-title").textContent = tr.heroUpdate;
+        document.getElementById("hero-sub").textContent = tr.heroSub;
+        pill.textContent = tr.badgeUpdate;
+        pill.className = "status-pill update";
+      } else {
+        document.getElementById("hero-title").textContent = tr.heroInstall;
+        document.getElementById("hero-sub").textContent = tr.heroSub;
+        pill.textContent = tr.badgeClean;
+        pill.className = "status-pill";
+      }
+
+      document.getElementById("lbl-lang").textContent = tr.lblLang;
+      document.getElementById("lbl-lang-sub").textContent = tr.lblLangSub;
+      document.getElementById("lbl-path").textContent = tr.lblPath;
+      document.getElementById("btn-browse").textContent = tr.browse;
+      document.getElementById("lbl-ctx").textContent = tr.ctx;
+      document.getElementById("lbl-desk").textContent = tr.desk;
+
+      document.getElementById("lbl-uninst-desc").textContent = tr.uninstDesc;
+      document.getElementById("u-item-1").textContent = tr.u1;
+      document.getElementById("u-item-2").textContent = tr.u2;
+      document.getElementById("u-item-3").textContent = tr.u3;
+
+      renderFooter();
+    }
+
+    function renderFooter(mode = "default") {
+      const tr = t();
+      const actions = document.getElementById("footer-actions");
+      const meta = document.getElementById("footer-meta");
+
+      if (mode === "progress") {
+        meta.innerHTML = `<span style="color:#67e8f9;">Working...</span>`;
+        actions.innerHTML = "";
+        return;
+      }
+
+      if (mode === "done-install") {
+        meta.innerHTML = `<span style="color:#6ee7b7;">✓ TechnoZip v1.0.0</span>`;
+        actions.innerHTML = `
+          <button class="btn-ghost" onclick="closeWin()">${tr.closeBtn}</button>
+          <button class="btn-primary" onclick="launchApp()"><span>${tr.launchBtn}</span><span>↗</span></button>
+        `;
+        return;
+      }
+
+      if (mode === "done-uninstall") {
+        meta.innerHTML = `<span style="color:#94a3b8;">TechnoKeys</span>`;
+        actions.innerHTML = `
+          <button class="btn-primary" onclick="closeWin()"><span>${tr.closeBtn}</span></button>
+        `;
+        return;
+      }
+
+      if (state.inUninstallView) {
+        meta.innerHTML = `<span style="color:#fda4af;">${state.existingVersion ? "v" + state.existingVersion : "TechnoZip"}</span>`;
+        const backBtn = state.uninstallMode
+          ? ""
+          : `<button class="btn-ghost" onclick="exitUninstallView()">${tr.backBtn}</button>`;
+        actions.innerHTML = `
+          ${backBtn}
+          <button class="btn-danger" onclick="startUninstall()"><span>${tr.confirmUninstall}</span></button>
+        `;
+      } else {
+        meta.innerHTML = `<span>${tr.space}</span> <strong>~${state.spaceMb} MB</strong>`;
+        const uninstBtn = state.existingDir
+          ? `<button class="btn-ghost-danger" onclick="enterUninstallView()">${tr.uninstallBtn}</button>`
+          : "";
+        const label = state.existingDir ? tr.updateBtn : tr.installBtn;
+        actions.innerHTML = `
+          ${uninstBtn}
+          <button class="btn-primary" onclick="startInstall()"><span>${label}</span><span>→</span></button>
+        `;
+      }
+    }
+
+    function setLanguage(lang) {
+      state.lang = lang;
+      applyTexts();
+    }
+
+    function toggleOption(key) {
+      state[key] = !state[key];
+      document.getElementById(`sw-${key}`).classList.toggle("on", state[key]);
+    }
+
+    function showError(msg) {
+      const el = document.getElementById("error-banner");
+      el.textContent = msg;
+      el.style.display = "block";
+    }
+
+    function clearError() {
+      const el = document.getElementById("error-banner");
+      el.style.display = "none";
+      el.textContent = "";
+    }
+
+    function enterUninstallView() {
+      clearError();
+      state.inUninstallView = true;
+      document.getElementById("view-config").classList.add("hidden");
+      document.getElementById("view-uninstall").classList.remove("hidden");
+      document.getElementById("uninst-path").textContent = state.existingDir || state.installDir;
+      applyTexts();
+    }
+
+    function exitUninstallView() {
+      clearError();
+      state.inUninstallView = false;
+      document.getElementById("view-uninstall").classList.add("hidden");
+      document.getElementById("view-config").classList.remove("hidden");
+      applyTexts();
+    }
+
+    async function browseDir() {
+      try {
+        const picked = await invoke("pick_install_dir", { currentDir: state.installDir });
+        if (picked) {
+          state.installDir = picked;
+          document.getElementById("install-path").textContent = picked;
+        }
+      } catch (e) {
+        showError(String(e));
+      }
+    }
+
+    async function startInstall() {
+      clearError();
+      document.getElementById("view-config").classList.add("hidden");
+      document.getElementById("view-progress").classList.remove("hidden");
+      document.getElementById("prog-fill").classList.remove("danger");
+      document.getElementById("prog-fill").style.width = "6%";
+      document.getElementById("prog-pct").textContent = "6%";
+      renderFooter("progress");
+
+      try {
+        const exePath = await invoke("run_install", {
+          options: {
+            installDir: state.installDir,
+            language: state.lang,
+            contextMenu: state.contextMenu,
+            desktopShortcut: state.desktopShortcut
+          }
+        });
+        state.installedExePath = exePath;
+        document.getElementById("view-progress").classList.add("hidden");
+        document.getElementById("view-done").classList.remove("hidden");
+        document.getElementById("done-title").textContent = t().doneInstallTitle;
+        document.getElementById("done-sub").textContent = t().doneInstallSub;
+        renderFooter("done-install");
+      } catch (e) {
+        document.getElementById("view-progress").classList.add("hidden");
+        document.getElementById("view-config").classList.remove("hidden");
+        renderFooter("default");
+        showError(String(e));
+      }
+    }
+
+    async function startUninstall() {
+      clearError();
+      document.getElementById("view-uninstall").classList.add("hidden");
+      document.getElementById("view-progress").classList.remove("hidden");
+      document.getElementById("prog-fill").classList.add("danger");
+      document.getElementById("prog-fill").style.width = "10%";
+      document.getElementById("prog-pct").textContent = "10%";
+      renderFooter("progress");
+
+      try {
+        await invoke("run_uninstall", {
+          targetDir: state.existingDir || state.installDir
+        });
+        document.getElementById("view-progress").classList.add("hidden");
+        document.getElementById("view-done").classList.remove("hidden");
+        document.getElementById("done-title").textContent = t().doneUninstallTitle;
+        document.getElementById("done-sub").textContent = t().doneUninstallSub;
+        renderFooter("done-uninstall");
+      } catch (e) {
+        document.getElementById("view-progress").classList.add("hidden");
+        document.getElementById("view-uninstall").classList.remove("hidden");
+        renderFooter("default");
+        showError(String(e));
+      }
+    }
+
+    async function launchApp() {
+      try {
+        await invoke("launch_installed_app", { exePath: state.installedExePath });
+      } catch (e) {
+        showError(String(e));
+      }
+    }
+
+    async function minimizeWin() {
+      await getCurrentWindow().minimize();
+    }
+
+    async function closeWin() {
+      await getCurrentWindow().close();
+    }
+
+    async function init() {
+      try {
+        await listen("installer-progress", (event) => {
+          const { percent, message } = event.payload;
+          document.getElementById("prog-fill").style.width = `${percent}%`;
+          document.getElementById("prog-pct").textContent = `${percent}%`;
+          document.getElementById("prog-status").textContent = message;
+        });
+
+        const info = await invoke("get_installer_state");
+        state.installDir = info.defaultDir;
+        state.existingDir = info.existingDir;
+        state.existingVersion = info.existingVersion;
+        state.uninstallMode = info.uninstallMode;
+        state.spaceMb = info.spaceMb;
+        if (info.savedLang && I18N[info.savedLang]) {
+          state.lang = info.savedLang;
+        }
+
+        document.getElementById("install-path").textContent = state.installDir;
+
+        if (state.uninstallMode) {
+          enterUninstallView();
+        } else {
+          applyTexts();
+        }
+      } catch (e) {
+        showError(String(e));
+      } finally {
+        await getCurrentWindow().show();
+      }
+    }
+
+    window.addEventListener("DOMContentLoaded", init);
+  </script>
+</body>
+</html>
