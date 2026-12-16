@@ -1,3 +1,2 @@
-# Keep GitHub Linguist focused on the core Rust engine
-src/components/views/** linguist-generated=true
-src/i18n/** linguist-generated=true
+src/components/** linguist-vendored
+src/i18n/** linguist-vendored
